@@ -1,0 +1,641 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریحان تکس | نمایشگاه تخصصی پارچه</title>
+
+    <script src="assets/css/tailwind.js"></script>
+
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-Regular.ttf') format('truetype');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-Medium.ttf') format('truetype');
+            font-weight: 500;
+        }
+
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-Bold.ttf') format('truetype');
+            font-weight: 700;
+        }
+
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('assets/fonts/Vazirmatn-Light.ttf') format('truetype');
+            font-weight: 300;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0f0d;
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0f0d;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #d4af37, #bf953f);
+            border-radius: 10px;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #bf953f 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ============ LIQUID GLASS EFFECTS ============ */
+
+        .liquid-glass {
+            position: relative;
+            background: rgba(1, 58, 52, 0.08);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+        }
+
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%,
+                    rgba(255, 255, 255, 0.15) 0%,
+                    rgba(255, 255, 255, 0.05) 30%,
+                    transparent 60%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .liquid-glass:hover::before {
+            opacity: 1;
+        }
+
+        .liquid-glass::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.2) 0%,
+                    rgba(255, 255, 255, 0.05) 20%,
+                    transparent 40%,
+                    transparent 60%,
+                    rgba(255, 255, 255, 0.03) 80%,
+                    rgba(255, 255, 255, 0.1) 100%);
+            pointer-events: none;
+            z-index: 3;
+            transition: opacity 0.4s ease;
+        }
+
+        .liquid-glass:hover {
+            background: rgba(1, 58, 52, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            transform: translateY(-6px);
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(212, 175, 55, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .liquid-glass-frosted {
+            background: rgba(1, 58, 52, 0.12);
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .liquid-glass-frosted:hover {
+            background: rgba(1, 58, 52, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(212, 175, 55, 0.05);
+        }
+
+        @keyframes specularSweep {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(200%) translateY(200%) rotate(45deg);
+            }
+        }
+
+        .specular-highlight {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60%;
+            height: 30%;
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.15) 0%,
+                    rgba(255, 255, 255, 0.05) 50%,
+                    transparent 100%);
+            pointer-events: none;
+            z-index: 4;
+            animation: specularSweep 4s ease-in-out infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .liquid-glass:hover .specular-highlight {
+            opacity: 1;
+        }
+
+        .liquid-glass-nav {
+            background: rgba(10, 15, 13, 0.7);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .liquid-glass-btn {
+            position: relative;
+            background: rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+        }
+
+        .liquid-glass-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.15),
+                    transparent);
+            transition: left 0.5s ease;
+        }
+
+        .liquid-glass-btn:hover::before {
+            left: 100%;
+        }
+
+        .liquid-glass-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(212, 175, 55, 0.5), 0 0 80px rgba(212, 175, 55, 0.2);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #d4af37, #f3e5ab, #bf953f, #d4af37);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .locked-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.3));
+        }
+
+        .image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: default;
+        }
+
+        .image-card img {
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #9ca3af;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(212, 175, 55, 0.3);
+            color: #d4af37;
+        }
+
+        .hero-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.25;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 left-0 right-0 z-50 liquid-glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2.5 cursor-pointer"
+                    onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                    <img src="assets/logo/reyhantex-logo.jpg" alt="ReyhanTex"
+                        class="w-8 h-8 rounded-full border-2 border-yellow-600/40 object-cover shadow-lg shadow-yellow-600/10">
+                    <span class="font-bold text-lg tracking-wider text-gold-gradient">REYHANTEX</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#gallery"
+                        class="text-gray-300 hover:text-yellow-500 transition-colors text-sm font-medium">گالری</a>
+                    <a href="#features"
+                        class="text-gray-300 hover:text-yellow-500 transition-colors text-sm font-medium">ویژگی‌ها</a>
+                    <a href="#download-section"
+                        class="liquid-glass-btn px-5 py-2 rounded-full text-yellow-500 text-sm font-medium shadow-lg shadow-yellow-900/20">دانلود
+                        اپلیکیشن</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0a0f0d] via-[#022c22] to-[#013a34] z-0"></div>
+        <div class="hero-glow top-1/3 right-1/4 w-96 h-96 bg-yellow-600/20"></div>
+        <div class="hero-glow bottom-1/4 left-1/4 w-80 h-80 bg-emerald-600/15"></div>
+        <div
+            class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.03)_0%,transparent_70%)] z-0">
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+            <div class="mb-10 animate-float">
+                <div class="relative">
+                    <img src="assets/logo/reyhantex-logo.jpg" alt="ReyhanTex Logo"
+                        class="w-36 h-36 md:w-44 md:h-44 rounded-full border-3 border-yellow-500/60 animate-pulse-glow object-cover mx-auto shadow-2xl shadow-yellow-900/30">
+                    <div
+                        class="absolute -inset-4 rounded-full bg-gradient-to-r from-yellow-600/10 to-emerald-600/10 blur-xl -z-10">
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-7xl md:text-8xl lg:text-9xl font-black mb-4 shimmer-text tracking-tight drop-shadow-2xl">
+                ریحان تکس</h1>
+            <p class="text-xl md:text-3xl text-white/40 mb-8 font-light tracking-widest slide-up"
+                style="animation-delay: 0.1s;">نمایشگاه تخصصی پارچه</p>
+            <p class="text-lg md:text-xl text-gray-400 mb-14 max-w-2xl mx-auto liquid-glass-frosted py-3 px-8 rounded-full slide-up"
+                style="animation-delay: 0.2s;">
+                بیش از ۲۰۰۰ تصویر از ۲۶ نوع پارچه ایرانی
+            </p>
+
+            <div id="download-section" class="flex flex-col sm:flex-row gap-5 justify-center items-center slide-up"
+                style="animation-delay: 0.3s;">
+                <a href="https://myket.ir/app/com.reyhantex.reyhantex" target="_blank" rel="noopener"
+                    class="liquid-glass-btn w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-purple-700 to-purple-500 hover:from-purple-600 hover:to-purple-400 shadow-xl shadow-purple-900/30 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-purple-900/40">
+                    <i data-lucide="smartphone" class="w-6 h-6 text-white"></i>
+                    <span class="font-bold text-white text-lg">دانلود از مایکت</span>
+                </a>
+                <a href="https://cafebazaar.ir/app/com.reyhantex.reyhantex" target="_blank" rel="noopener"
+                    class="liquid-glass-btn w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-green-700 to-green-500 hover:from-green-600 hover:to-green-400 shadow-xl shadow-green-900/30 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-green-900/40">
+                    <i data-lucide="shopping-bag" class="w-6 h-6 text-white"></i>
+                    <span class="font-bold text-white text-lg">دانلود از بازار</span>
+                </a>
+                <a href="app-release.apk" target="_blank" rel="noopener"
+                    class="liquid-glass-btn w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-gray-900 shadow-xl shadow-yellow-600/20 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-yellow-600/30">
+                    <i data-lucide="download" class="w-6 h-6"></i>
+                    <span class="font-bold text-lg">دانلود مستقیم</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-24 relative z-10 bg-[#0a0f0d]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gold-gradient">گالری پارچه‌ها</h2>
+                <p class="text-gray-400 text-lg">۸ نمونه از ۲۶ نوع پارچه — برای دیدن همه، اپلیکیشن را نصب کنید</p>
+            </div>
+            <div id="gallery-root" class="min-h-[500px]"></div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="py-24 relative border-y border-white/5 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="liquid-glass p-8 rounded-3xl text-center group relative">
+                    <div class="specular-highlight rounded-3xl"></div>
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-yellow-600/20 to-yellow-800/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 border border-yellow-600/20 relative z-10">
+                        <i data-lucide="users" class="w-8 h-8 text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-white relative z-10">سه سطح کاربری</h3>
+                    <p class="text-gray-400 leading-relaxed relative z-10">دسترسی‌های متفاوت برای کاربران مهمان، عادی و
+                        ویژه جهت مشاهده جزئیات پارچه‌ها.</p>
+                </div>
+                <div class="liquid-glass p-8 rounded-3xl text-center group relative">
+                    <div class="specular-highlight rounded-3xl"></div>
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-yellow-600/20 to-yellow-800/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 border border-yellow-600/20 relative z-10">
+                        <i data-lucide="search" class="w-8 h-8 text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-white relative z-10">جستجوی پیشرفته</h3>
+                    <p class="text-gray-400 leading-relaxed relative z-10">فیلترهای هوشمند و جستجو بر اساس نام، نوع،
+                        بافت و کاربرد پارچه.</p>
+                </div>
+                <div class="liquid-glass p-8 rounded-3xl text-center group relative">
+                    <div class="specular-highlight rounded-3xl"></div>
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-yellow-600/20 to-yellow-800/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 border border-yellow-600/20 relative z-10">
+                        <i data-lucide="heart" class="w-8 h-8 text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-white relative z-10">علاقه‌مندی‌ها</h3>
+                    <p class="text-gray-400 leading-relaxed relative z-10">ذخیره پارچه‌های مورد علاقه در پروفایل شخصی
+                        برای دسترسی سریع و آسان.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="py-20 bg-gradient-to-r from-[#0a0f0d] via-[#022c22] to-[#0a0f0d] relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.04)_0%,transparent_70%)]">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="liquid-glass-frosted rounded-2xl p-8">
+                    <div class="text-5xl font-black text-gold-gradient mb-2">۲۰۰۰+</div>
+                    <div class="text-gray-400 text-lg">تصویر با کیفیت</div>
+                </div>
+                <div class="liquid-glass-frosted rounded-2xl p-8">
+                    <div class="text-5xl font-black text-gold-gradient mb-2">۲۶</div>
+                    <div class="text-gray-400 text-lg">نوع پارچه متنوع</div>
+                </div>
+                <div class="liquid-glass-frosted rounded-2xl p-8">
+                    <div class="text-5xl font-black text-gold-gradient mb-2">۳</div>
+                    <div class="text-gray-400 text-lg">سطح کاربری</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050807] py-16 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <img src="assets/logo/reyhantex-logo.jpg" alt="Logo"
+                class="w-20 h-20 mx-auto rounded-full border-2 border-yellow-600/30 mb-8 object-cover shadow-lg shadow-yellow-900/20">
+            <h3 class="text-2xl font-bold mb-8 text-white">همین حالا نصب کنید</h3>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                <a href="https://myket.ir/app/com.reyhantex.reyhantex" target="_blank" rel="noopener"
+                    class="liquid-glass-btn w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-purple-400 border-purple-700/40 transition-all hover:-translate-y-1"><i
+                        data-lucide="smartphone" class="w-5 h-5"></i> مایکت</a>
+                <a href="https://cafebazaar.ir/app/com.reyhantex.reyhantex" target="_blank" rel="noopener"
+                    class="liquid-glass-btn w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-green-400 border-green-700/40 transition-all hover:-translate-y-1"><i
+                        data-lucide="shopping-bag" class="w-5 h-5"></i> بازار</a>
+                <a href="app-release.apk" target="_blank" rel="noopener"
+                    class="liquid-glass-btn w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-yellow-500 border-yellow-600/30 transition-all hover:-translate-y-1"><i
+                        data-lucide="download" class="w-5 h-5"></i> مستقیم</a>
+            </div>
+            <div class="text-gray-500 text-sm">© ۲۰۲۶ ریحان تکس — ReyhanTex.com</div>
+        </div>
+    </footer>
+
+    <script src="assets/js/lucide.min.js"></script>
+    <script src="image_data.js"></script>
+    <script>
+        const FABRICS = [
+            { id: 'pofaki', name: 'پفکی (ینزی)', en: 'Pofaki' },
+            { id: 'selina', name: 'سلینا', en: 'Selina' },
+            { id: 'melisa', name: 'ملیسا', en: 'Melisa' },
+            { id: 'jakardAjori', name: 'ژاکارد آجری', en: 'Jakard Ajori' },
+            { id: 'lavinChapi', name: 'لاوین چاپی', en: 'Lavin Chapi' },
+            { id: 'bugatti', name: 'بوگاتی چاپی', en: 'Bugatti' },
+            { id: 'crash', name: 'کراش', en: 'Crash' },
+            { id: 'lenin_jakard', name: 'لنین ژاکارد', en: 'Lenin Jakard' }
+        ];
+
+        let currentFabricId = null;
+        const galleryRoot = document.getElementById('gallery-root');
+
+        function updateView(html) {
+            galleryRoot.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function getImagePath(fabricId, filename) {
+            return 'assets/images/' + fabricId + '/' + filename;
+        }
+
+        function renderFabrics() {
+            currentFabricId = null;
+            let html = '<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 md:gap-6 fade-in">';
+
+            FABRICS.forEach(function (fabric) {
+                var images = IMAGE_DATA[fabric.id] || [];
+                var firstImg = images.length > 0 ? getImagePath(fabric.id, images[0]) : 'assets/logo/reyhantex-logo.jpg';
+
+                html += '<div onclick="selectFabric(\'' + fabric.id + '\')" class="liquid-glass rounded-2xl overflow-hidden cursor-pointer group">';
+                html += '<div class="aspect-[4/5] overflow-hidden relative">';
+                html += '<div class="specular-highlight rounded-2xl"></div>';
+                html += '<img src="' + firstImg + '" alt="' + fabric.name + '" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 relative z-10" loading="lazy" onerror="this.src=\'assets/logo/reyhantex-logo.jpg\'">';
+                html += '<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20"></div>';
+                html += '<div class="absolute bottom-0 left-0 right-0 p-5 z-30"><h3 class="text-white font-bold text-xl drop-shadow-lg mb-1">' + fabric.name + '</h3><p class="text-gray-300 text-sm tracking-wide">' + fabric.en + '</p></div>';
+                html += '</div></div>';
+            });
+
+            html += '</div>';
+            updateView(html);
+        }
+
+        function selectFabric(fabricId) {
+            currentFabricId = fabricId;
+            renderGalleryImages();
+        }
+
+        function renderGalleryImages() {
+            var fabric = FABRICS.find(function (f) { return f.id === currentFabricId; });
+            var images = IMAGE_DATA[currentFabricId] || [];
+            if (!fabric) return;
+
+            var html = '<div class="fade-in">';
+
+            html += '<div class="flex flex-col md:flex-row items-center justify-between mb-10 gap-4">';
+            html += '<button onclick="renderFabrics()" class="back-btn"><i data-lucide="arrow-right" class="w-5 h-5"></i> بازگشت به گالری</button>';
+            html += '<div class="text-center md:text-right"><h3 class="text-2xl font-bold text-white mb-1">گالری ' + fabric.name + '</h3><p class="text-yellow-500/60 text-sm">' + fabric.en + '</p></div></div>';
+
+            html += '<div class="liquid-glass-frosted bg-gradient-to-r from-yellow-600/10 to-emerald-600/5 border border-yellow-600/20 text-yellow-300 px-6 py-4 rounded-2xl mb-10 flex items-center justify-between">';
+            html += '<span class="font-medium">نمایش ۷ تصویر رایگان از پارچه ' + fabric.name + '</span>';
+            html += '<i data-lucide="eye" class="w-5 h-5 opacity-70"></i></div>';
+
+            html += '<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">';
+
+            images.forEach(function (filename, index) {
+                var imgPath = getImagePath(currentFabricId, filename);
+                var isLocked = index >= 7;
+
+                if (!isLocked) {
+                    html += '<div class="image-card aspect-[3/4] liquid-glass"><div class="specular-highlight rounded-xl"></div><img src="' + imgPath + '" alt="نمونه ' + (index + 1) + '" class="w-full h-full object-cover relative z-10" loading="lazy" onerror="this.src=\'assets/logo/reyhantex-logo.jpg\'"></div>';
+                } else {
+                    html += '<div class="image-card aspect-[3/4] relative border border-white/5"><img src="' + imgPath + '" alt="قفل شده" class="w-full h-full object-cover blur-[12px] scale-110"><div class="absolute inset-0 locked-overlay flex flex-col items-center justify-center p-4 text-center z-10"><div class="w-14 h-14 bg-black/40 rounded-full flex items-center justify-center mb-3 backdrop-blur-md border border-white/10"><i data-lucide="lock" class="w-6 h-6 text-white/50"></i></div><span class="text-white/40 text-xs">قفل شده</span></div></div>';
+                }
+            });
+
+            html += '</div>';
+
+            html += '<div class="mt-16 liquid-glass border-yellow-600/20 rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">';
+            html += '<div class="specular-highlight rounded-3xl"></div>';
+            html += '<div class="absolute inset-0 bg-gradient-to-t from-emerald-900/10 to-transparent"></div>';
+            html += '<div class="relative z-10 flex flex-col items-center">';
+            html += '<div class="w-20 h-20 bg-gradient-to-br from-yellow-600/20 to-yellow-800/20 rounded-full flex items-center justify-center mb-6 border border-yellow-600/30 shadow-lg shadow-yellow-900/20"><i data-lucide="lock" class="w-10 h-10 text-yellow-500"></i></div>';
+            html += '<h3 class="text-2xl md:text-3xl font-bold text-white mb-4">برای مشاهده همه ۲۰۰۰ تصویر، اپلیکیشن را نصب کنید</h3>';
+            html += '<p class="text-gray-400 mb-10 max-w-xl mx-auto leading-relaxed">برای دسترسی کامل به تمامی بافت‌ها، رنگ‌بندی‌ها و نمونه‌های دوخت، اپلیکیشن ریحان تکس را به صورت رایگان دریافت کنید.</p>';
+
+            html += '<div class="flex flex-col sm:flex-row gap-4 justify-center w-full">';
+            html += '<a href="https://myket.ir/app/com.reyhantex.reyhantex" target="_blank" rel="noopener" class="liquid-glass-btn flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-700 to-purple-500 hover:from-purple-600 hover:to-purple-400 transition-all text-white font-bold shadow-lg shadow-purple-900/20"><i data-lucide="smartphone" class="w-5 h-5"></i> دانلود از مایکت</a>';
+            html += '<a href="https://cafebazaar.ir/app/com.reyhantex.reyhantex" target="_blank" rel="noopener" class="liquid-glass-btn flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-green-700 to-green-500 hover:from-green-600 hover:to-green-400 transition-all text-white font-bold shadow-lg shadow-green-900/20"><i data-lucide="shopping-bag" class="w-5 h-5"></i> دانلود از بازار</a>';
+            html += '<a href="app-release.apk" target="_blank" rel="noopener" class="liquid-glass-btn flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-gray-900 transition-all font-bold shadow-lg shadow-yellow-600/20"><i data-lucide="download" class="w-5 h-5"></i> دانلود مستقیم</a>';
+            html += '</div>';
+
+            html += '<button onclick="renderFabrics()" class="mt-8 text-sm text-gray-500 hover:text-yellow-500 transition-colors border-b border-dashed border-gray-600 hover:border-yellow-600 pb-1">مشاهده همه پارچه‌ها</button>';
+            html += '</div></div></div>';
+
+            updateView(html);
+
+            setTimeout(function () {
+                document.getElementById('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 150);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (galleryRoot) {
+                renderFabrics();
+            }
+            lucide.createIcons();
+        });
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(function () {
+                if (galleryRoot && galleryRoot.children.length === 0) {
+                    renderFabrics();
+                    lucide.createIcons();
+                }
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>
