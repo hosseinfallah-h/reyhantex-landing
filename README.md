@@ -102,5 +102,5 @@ text
 ---
 
 <p align="center">
-  <sub>© 2026 ReyhanTex — All rights reserved.</sub>
+  <sub>© 2026 ReyhanTex — Designed & Developed by <a href="https://hfallah.ir">@HosseinFallah_h</a></sub>
 </p>
